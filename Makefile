@@ -1,4 +1,4 @@
-version ?= 9.0.3-pre.0
+version ?= 9.0.3
 
 ci: clean deps lint test acceptance package
 
