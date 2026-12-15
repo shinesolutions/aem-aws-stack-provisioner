@@ -7,6 +7,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 - Add CodeQL code scanning workflow and README badge
 
+## [9.0.3] - 2026-12-04
+### Changed
+- Upgrade AEM Platform BuildEnv to 6.7.0
+- Upgrade aem curator to 7.0.1
+
+### Fixed
+- Fix CI for Dependabot pull requests, which get no Actions secrets: check out with the workflow's read-only GITHUB_TOKEN instead of a secret token
+
+## [9.0.2] - 2026-11-18
+### Changed
+- Upgrade AEM Platform BuildEnv to 6.6.0
+- Speed up CI: skip CI for release tags, same-repo pull requests and version bump commits, cancel superseded branch runs, and add job timeouts
+- Upgraded the InSpec AEM AWS profile to inspec-aem-aws 4.3.1
+
+## [9.0.1] - 2026-11-13
+### Changed
+- Upgrade Puppet module shinesolutions/aem_curator to 6.0.1, which adds the `aem65_sp26` profile (AEM 6.5 Service Pack 26). Its module dependencies are the same as 6.0.0
+
+## [9.0.0] - 2026-11-12
+### Changed
+- The readiness test (`test-readiness.sh`) no longer depends on Chaos Monkey: it runs the InSpec AEM AWS `test-provisioning-readiness` or `test-provisioning-readiness-with-enabled-preview-architecture` target, chosen only by preview #AOC-I231
+- Upgrade the InSpec AEM AWS profile to inspec-aem-aws 4.3.0, which no longer checks Chaos Monkey and removes the `-with-disabled-chaosmonkey` targets #AOC-I231
+- The system users credentials are read from AWS Secrets Manager secret `aem-opencloud/<stack_prefix>/system-users-credentials` (new hiera key `common::credentials_secret_id`) instead of `system-users-credentials.json` in the data bucket, by pre-common, `common::aem_password_retrieval_command` and AEM Orchestrator
+- Make the GitHub Actions workflows' GITHUB_TOKEN read-only, and create the GitHub release in the publish workflow with SHINEOPENSOURCE_GITHUB_TOKEN
+- Upgrade AEM Orchestrator to 6.0.0, which reads the AEM credentials from AWS Secrets Manager
+- Upgrade Puppet module shinesolutions/aem_orchestrator to 4.0.0, which has the `aem_credentials_secretsmanager_*` parameters and defaults to AEM Orchestrator 6.0.0
+- Upgrade Puppet module shinesolutions/aem_curator to 6.0.0, whose content sync reads the source stack's credentials from AWS Secrets Manager
+- Update the other development and test gems in Gemfile.lock to the latest versions the Gemfile allows, including OpenVox 9.3.0 and beaker 7.8.4 (json stays on 2.x, as OpenVox 9 doesn't work with json 3)
+
+### Removed
+- Remove the Chaos Monkey component, replaced by the AEM Chaos Engine in AEM AWS Stack Builder: `manifests/chaos-monkey.pp`, `data/chaos-monkey.yaml`, its InSpec spec (`simian-army` control), the `shinesolutions/simianarmy` Puppet module, the `simianarmy::*` hiera data and the `pre_common::enable_chaos_monkey` parameter. The provisioner no longer reads `chaos_monkey::include_stack`. **Upgrade note:** this version requires AEM AWS Stack Builder 10.0.0 or later, or `chaos_monkey.include_stack: false` with earlier versions: an environment with a Chaos Monkey instance fails to provision with this version #AOC-I231
+
+### Fixed
+- Upgrade the development gem nokogiri to 1.19.7, fixing Dependabot alerts GHSA-3w22-6jfg-527w, GHSA-v995-44v6-5fqm and GHSA-4p39-36wj-23h4
+
+## [8.3.2] - 2026-11-10
+### Fixed
+- Upgrade Puppet module shinesolutions/aem_curator to 5.1.5, which runs generate-artifacts-descriptor.py with python3.12, so dispatcher artifact deployment works on Amazon Linux 2023
+- Run the aws-tools and aem-tools Python scripts with `python3.12`. On Amazon Linux 2023, `python3` is the system Python 3.9, which doesn't have the boto3, requests and retrying packages packer-aem installs for 3.12, so `wait_for_ec2tags.py` failed at boot and every component was tagged `ComponentInitStatus: Failed`. `route53-dns-alias-switch` used `python`, which doesn't exist on Amazon Linux 2023
+
+## [8.3.1] - 2026-11-09
+### Fixed
+- Upgraded Puppet module shinesolutions/aem_curator to 5.1.4, which sends export-backups package filters to AEM as JSON, fixing export-packages on OpenVox 9 (Ruby 4)
+
 ## [8.3.0] - 2026-11-06
 ### Changed
 - Upgraded Puppet module shinesolutions/aem_resources to 8.1.0, which uses ruby_aem 4.2.0 with swagger_aem 4.1.0 and swagger_aem_osgi 2.1.0
@@ -985,7 +1029,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 [#225]: https://github.com/shinesolutions/aem-aws-stack-provisioner/issues/225
 [#236]: https://github.com/shinesolutions/aem-aws-stack-provisioner/issues/236
 
-[Unreleased]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.3.0...HEAD
+[Unreleased]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/9.0.3...HEAD
+[9.0.3]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/9.0.2...9.0.3
+[9.0.2]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/9.0.1...9.0.2
+[9.0.1]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/9.0.0...9.0.1
+[9.0.0]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.3.2...9.0.0
+[8.3.2]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.3.1...8.3.2
+[8.3.1]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.3.0...8.3.1
 [8.3.0]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.2.0...8.3.0
 [8.2.0]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.1.1...8.2.0
 [8.1.1]: https://github.com/shinesolutions/aem-aws-stack-provisioner/compare/8.1.0...8.1.1

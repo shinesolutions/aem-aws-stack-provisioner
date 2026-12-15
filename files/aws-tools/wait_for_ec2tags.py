@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.12
 # Existing script that runs on the instances: these pylint findings are kept as they are,
 # as fixing them would change its code (and possibly its behaviour) beyond the upgrade
 # pylint: disable=consider-using-f-string,invalid-name,line-too-long,missing-function-docstring,missing-module-docstring,missing-timeout,multiple-imports,wrong-import-order
@@ -13,7 +13,6 @@ tag_keys = {
     'author-dispatcher': ['Component', 'StackPrefix', 'AuthorHost', 'ComponentInitStatus'],
     'author-primary': ['Component', 'StackPrefix', 'ComponentInitStatus'],
     'author-standby': ['Component', 'StackPrefix', 'ComponentInitStatus'],
-    'chaos-monkey': ['Component', 'StackPrefix', 'ComponentInitStatus'],
     'orchestrator': ['Component', 'StackPrefix', 'ComponentInitStatus'],
     'publish': ['Component', 'StackPrefix', 'PairInstanceId', 'PublishDispatcherHost', 'SnapshotId', 'ComponentInitStatus'],
     'publish-dispatcher': ['Component', 'StackPrefix', 'PairInstanceId', 'PublishHost', 'ComponentInitStatus'],
