@@ -2,7 +2,7 @@ source ENV['GEM_SOURCE'] || 'https://rubygems.org'
 
 group :development, :test do
   # OpenVox 9 calls JSON.parse(string, options), which json 3 no longer accepts
-  gem 'json',                '~> 2.21'
+  gem 'json',                '~> 3.2'
   # Installs the Puppetfile modules
   gem 'r10k',                '~> 5.0', require: false
   # Provides OpenVox, puppet-lint (with the Vox Pupuli plugins) and rubocop
