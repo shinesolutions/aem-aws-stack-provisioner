@@ -55,7 +55,7 @@ deps:
 deps-upgrade:
 	python3 -m venv .venv
 	$(call python_venv,python3 -m pip install -r requirements-dev.txt)
-	$(call python_venv,pip-compile --upgrade)
+	$(call python_venv,pip-compile --upgrade requirements.in)
 
 # resolve AEM OpenCloud's Puppet module dependencies from local directories
 # TODO: include local InSpec modules

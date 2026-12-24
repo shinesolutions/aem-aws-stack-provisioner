@@ -5,7 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 ### Added
+- Add self-hosted Renovate (upgrade-deps-workflow.yaml, renovate.json), run as the organisation's GitHub App for Renovate. It runs once a day on weekdays and opens dependency update PRs before 10am on Fridays (Melbourne time) for the Gemfile, the GitHub Actions, the AEM Platform BuildEnv image, the bundler version and Renovate itself, plus a weekly refresh of requirements.txt with pip-compile, pip-tools in requirements-dev.txt and the Puppet modules in the Puppetfile (only once approved on the dependency dashboard). Its commits are created through the GitHub API, so GitHub signs them and shows them as verified. Security updates stay with Dependabot. PRs aren't merged automatically
 - Add CodeQL code scanning workflow and README badge
+
+### Changed
+- Name requirements.in in `make deps-upgrade`'s pip-compile command and in requirements.txt's header, as Renovate needs the source file named there to run pip-compile
 
 ## [9.0.3] - 2026-12-04
 ### Changed
