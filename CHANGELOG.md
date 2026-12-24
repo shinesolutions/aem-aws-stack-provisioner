@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 ### Added
+- Add a dependency-review check on pull requests (dependency-review-workflow.yaml), which fails when a PR adds a dependency version with a known vulnerability
 - Add CodeQL code scanning workflow and README badge
 
 ## [9.0.3] - 2026-12-04
